@@ -1,1 +1,400 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRAEE | Portale Gestione e Informazione Rifiuti Elettronici</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { --accent: #10b981; --admin: #ef4444; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(15px); }
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .bento { background: #f8fafc; border-radius: 32px; border: 1px solid #f1f5f9; transition: all 0.3s ease; }
+        .bento:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05); }
+        .admin-only { display: none; }
+        .is-admin .admin-only { display: flex !important; }
+        .user-only { display: none; }
+        .is-logged .user-only { display: block !important; }
+        .no-auth { display: block; }
+        .is-logged .no-auth { display: none; }
+        input, textarea { border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px 16px; outline: none; transition: all 0.2s; }
+        input:focus, textarea:focus { border-color: var(--accent); ring: 2px solid rgba(16, 185, 129, 0.1); }
+    </style>
+</head>
+<body class="text-slate-900 overflow-x-hidden">
 
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-[100] glass-nav border-b border-gray-100 h-20 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white">
+                    <i data-lucide="zap"></i>
+                </div>
+                <span class="font-extrabold text-2xl tracking-tighter">EcoRAEE</span>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-bold">
+                    <a href="#guida" class="hover:text-emerald-600">Enciclopedia</a>
+                    <a href="#faq" class="hover:text-emerald-600">FAQ</a>
+                    <a href="#blog" class="hover:text-emerald-600">Community</a>
+                </div>
+                
+                <!-- Guest View -->
+                <div class="no-auth flex gap-3">
+                    <button onclick="openAuth('login')" class="px-5 py-2 text-sm font-bold hover:text-emerald-600">Accedi</button>
+                    <button onclick="openAuth('register')" class="px-5 py-2 bg-emerald-600 text-white rounded-full text-sm font-bold shadow-lg shadow-emerald-200">Registrati</button>
+                </div>
+
+                <!-- Logged View -->
+                <div id="user-info" class="hidden flex items-center gap-4 border-l pl-6">
+                    <div class="flex flex-col items-end">
+                        <span id="user-display-name" class="text-sm font-bold"></span>
+                        <span id="admin-badge" class="admin-only text-[10px] bg-red-500 text-white px-2 rounded-full font-black uppercase">Super Admin</span>
+                    </div>
+                    <button onclick="handleLogout()" class="p-2 bg-slate-100 rounded-full hover:bg-red-50 transition text-red-500">
+                        <i data-lucide="log-out" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="pt-48 pb-24 px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+            <h1 class="text-6xl md:text-7xl font-black tracking-tighter leading-none mb-8">
+                Gestire i RAEE<br><span class="text-emerald-500">è un dovere Civico.</span>
+            </h1>
+            <p class="text-xl text-slate-500 leading-relaxed mb-10">
+                Un portale avanzato per la classificazione, il riciclo e la condivisione di informazioni sui rifiuti elettronici a Bari. Unisciti alla nostra community per un'economia circolare.
+            </p>
+            <div class="flex gap-4">
+                <a href="#blog" class="px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-600 transition shadow-xl">Vai al Blog</a>
+                <a href="#guida" class="px-8 py-4 bg-white border border-slate-200 rounded-2xl font-bold hover:bg-slate-50 transition">Guida Tecnica</a>
+            </div>
+        </div>
+        <div class="relative reveal" style="transition-delay: 0.2s">
+            <div class="absolute -inset-4 bg-emerald-500/10 rounded-[40px] blur-3xl"></div>
+            <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&q=80&w=800" class="relative rounded-[40px] shadow-2xl border border-white/20" alt="[Immagine Tecnologia]">
+        </div>
+    </header>
+
+    <!-- ENCICLOPEDIA RAEE AMPLIATA -->
+    <section id="guida" class="py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl font-black mb-4">Enciclopedia Tecnica RAEE</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Tutto quello che c'è da sapere sulla normativa italiana ed europea per il trattamento dei rifiuti speciali.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bento p-8 reveal">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <i data-lucide="microchip" class="text-emerald-500"></i> Miniere Urbane
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        I RAEE contengono metalli preziosi in concentrazioni molto superiori rispetto alle miniere naturali. Estrarre Oro da 1 tonnellata di schede madri è 50 volte più efficiente che estrarlo dalla roccia.
+                    </p>
+                    <ul class="text-xs space-y-2 font-bold text-slate-400">
+                        <li>• Recupero Terre Rare (Neodimio, Cobalto)</li>
+                        <li>• Abbattimento CO2 del 80%</li>
+                    </ul>
+                </div>
+
+                <div class="bento p-8 reveal" style="transition-delay: 0.1s">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <i data-lucide="alert-triangle" class="text-amber-500"></i> Sostanze Pericolose
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Se dispersi, rilasciano Mercurio (neurotossico), Cadmio (estremamente tossico per i reni) e Piombo. I gas refrigeranti (CFC) contribuiscono direttamente al buco dell'ozono.
+                    </p>
+                    <div class="flex gap-2">
+                        <span class="px-2 py-1 bg-red-50 text-red-600 text-[10px] font-bold rounded">TOSSICO</span>
+                        <span class="px-2 py-1 bg-orange-50 text-orange-600 text-[10px] font-bold rounded">INQUINANTE</span>
+                    </div>
+                </div>
+
+                <div class="bento p-8 reveal" style="transition-delay: 0.2s">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <i data-lucide="scale" class="text-blue-500"></i> Normativa 1vs1 e 1vs0
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Il Decreto Legislativo 49/2014 impone ai rivenditori il ritiro gratuito. Per i piccoli dispositivi (sotto i 25cm), il ritiro è obbligatorio anche senza acquisto nei grandi negozi (1vs0).
+                    </p>
+                    <a href="https://www.amiupuglia.it" target="_blank" class="text-xs font-bold text-emerald-600 underline">Info Amiu Puglia</a>
+                </div>
+            </div>
+
+            <!-- DETTAGLIO CATEGORIE -->
+            <div class="mt-20 grid md:grid-cols-5 gap-4 reveal">
+                <div class="p-4 bg-white rounded-2xl border text-center">
+                    <span class="block text-xl font-black text-slate-300 mb-1">R1</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Freddo e Clima</span>
+                </div>
+                <div class="p-4 bg-white rounded-2xl border text-center">
+                    <span class="block text-xl font-black text-slate-300 mb-1">R2</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Grandi Bianchi</span>
+                </div>
+                <div class="p-4 bg-white rounded-2xl border text-center">
+                    <span class="block text-xl font-black text-slate-300 mb-1">R3</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">TV e Monitor</span>
+                </div>
+                <div class="p-4 bg-white rounded-2xl border text-center">
+                    <span class="block text-xl font-black text-slate-300 mb-1">R4</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Piccoli IT</span>
+                </div>
+                <div class="p-4 bg-white rounded-2xl border text-center">
+                    <span class="block text-xl font-black text-slate-300 mb-1">R5</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Sorgenti Luce</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (11 ARTICOLI) -->
+    <section id="faq" class="py-32 px-6 max-w-7xl mx-auto">
+        <h2 class="text-4xl font-black mb-12 text-center">Domande Comuni sui RAEE</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="faq-list">
+            <!-- FAQ pre-generate in JS -->
+        </div>
+    </section>
+
+    <!-- COMMUNITY BLOG -->
+    <section id="blog" class="py-32 bg-slate-900 text-white min-h-screen">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-20">
+                <div>
+                    <h2 class="text-5xl font-black tracking-tighter">Community Blog</h2>
+                    <p class="text-slate-400 mt-2">Condividi news o chiedi informazioni sullo smaltimento.</p>
+                </div>
+                <div class="hidden md:block">
+                    <i data-lucide="message-square" class="w-12 h-12 text-emerald-500 opacity-20"></i>
+                </div>
+            </div>
+
+            <!-- Editor Post (Solo loggati) -->
+            <div class="user-only mb-20 reveal active">
+                <div class="bg-white/5 border border-white/10 p-8 rounded-[32px]">
+                    <h3 class="text-xl font-bold mb-6">Crea un nuovo post</h3>
+                    <div class="space-y-4">
+                        <input type="text" id="post-title" placeholder="Titolo dell'articolo..." class="w-full bg-white/5 border-white/10 text-white placeholder:text-white/20">
+                        <textarea id="post-content" rows="4" placeholder="Cosa vuoi condividere con la community di Bari?" class="w-full bg-white/5 border-white/10 text-white placeholder:text-white/20"></textarea>
+                        <button onclick="publishPost()" class="px-8 py-3 bg-emerald-500 text-slate-900 rounded-xl font-bold hover:bg-emerald-400 transition">Pubblica</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Logged Banner -->
+            <div class="no-auth mb-20 text-center py-12 border border-dashed border-white/20 rounded-[32px]">
+                <p class="text-slate-400 mb-4">Vuoi partecipare alla discussione?</p>
+                <button onclick="openAuth('login')" class="px-6 py-2 bg-white text-slate-900 rounded-full font-bold">Accedi per scrivere</button>
+            </div>
+
+            <!-- Feed Articoli -->
+            <div id="blog-feed" class="grid md:grid-cols-2 gap-8">
+                <!-- Caricamento Real-Time -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-20 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 text-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-slate-900 rounded flex items-center justify-center text-white">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                </div>
+                <span class="font-black text-xl tracking-tighter">EcoRAEE</span>
+            </div>
+            <p class="text-slate-400 text-sm">© 2024 Creato da <strong>Danilo Diliso</strong> - Bari ITT Panetti Pitagora</p>
+            <div class="flex gap-4">
+                <i data-lucide="github" class="text-slate-400 hover:text-black cursor-pointer"></i>
+                <i data-lucide="instagram" class="text-slate-400 hover:text-pink-500 cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[200] hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-[32px] p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="auth-title" class="text-2xl font-bold">Accedi</h2>
+                <button onclick="closeAuth()" class="text-slate-400 hover:text-black"><i data-lucide="x"></i></button>
+            </div>
+            <div id="auth-form" class="space-y-4">
+                <div id="register-fields" class="hidden space-y-4">
+                    <input type="text" id="auth-name" placeholder="Nome Completo" class="w-full">
+                </div>
+                <input type="email" id="auth-email" placeholder="Email" class="w-full">
+                <input type="password" id="auth-pass" placeholder="Password" class="w-full">
+                <button id="auth-submit" onclick="handleAuth()" class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold">Continua</button>
+                <p class="text-center text-sm text-slate-400">
+                    <span id="auth-switch-text">Non hai un account?</span>
+                    <button onclick="toggleAuthMode()" id="auth-switch-btn" class="font-bold text-emerald-600 ml-1">Registrati</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE & LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyApmitJ-cB5U_aRCnmqZlGqtEH7JTPZ7p4",
+            authDomain: "blograee.firebaseapp.com",
+            projectId: "blograee",
+            storageBucket: "blograee.firebasestorage.app",
+            messagingSenderId: "1094019904995",
+            appId: "1:1094019904995:web:a8384084c41f6b3f265cd6"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentAuthMode = 'login';
+        const adminEmail = "admin@admin.com";
+
+        // FAQ Data
+        const faqs = [
+            {q: "Dove butto il vecchio smartphone?", a: "È un R4. Portalo all'isola ecologica o in un negozio di elettronica (1vs0 se >400mq)."},
+            {q: "Le lampadine LED sono RAEE?", a: "Sì, categoria R5. Non vanno nel vetro comune perché contengono componenti elettronici."},
+            {q: "Cosa si recupera da un PC?", a: "Si recupera fino al 90% dei materiali: Oro, Rame, Alluminio, Acciaio e Plastica."},
+            {q: "Quanto costa lo smaltimento?", a: "È gratuito per il cittadino. È finanziato dall'eco-contributo che paghi quando compri il prodotto."},
+            {q: "Posso smaltire il frigo da solo?", a: "Sì, portandolo in isola ecologica. In alternativa prenota il ritiro piano strada con Amiu Puglia."},
+            {q: "Cos'è il ritiro 1 contro 1?", a: "È l'obbligo del negoziante di ritirare il tuo vecchio prodotto se ne compri uno nuovo simile."},
+            {q: "I monitor sono pericolosi?", a: "Sì, i vecchi schermi contengono mercurio e fosforo. Vanno trattati solo in centri specializzati."},
+            {q: "Amiu Bari dove si trova?", a: "I centri principali sono in Via Martin Luther King e Zona Industriale. Controlla orari sul sito Amiu."},
+            {q: "Si possono buttare i cavi?", a: "Sì, i cavi elettrici sono RAEE (R4). Contengono rame prezioso per il riciclo."},
+            {q: "Cosa succede se li abbandono?", a: "Rischi denunce penali e multe fino a 3000€, oltre a inquinare la falda acquifera di Bari."},
+            {q: "I giocattoli elettronici sono RAEE?", a: "Sì, tutto ciò che funziona a pile o corrente (anche una bambola parlante) è RAEE."}
+        ];
+
+        const faqList = document.getElementById('faq-list');
+        faqs.forEach(f => {
+            faqList.innerHTML += `
+                <div class="p-6 border border-slate-100 rounded-3xl hover:border-emerald-200 transition bg-white reveal">
+                    <h4 class="font-bold mb-2 flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4 text-emerald-500"></i> ${f.q}</h4>
+                    <p class="text-slate-500 text-sm">${f.a}</p>
+                </div>
+            `;
+        });
+
+        // Modale Auth
+        window.openAuth = (mode) => {
+            currentAuthMode = mode;
+            document.getElementById('auth-modal').classList.replace('hidden', 'flex');
+            updateAuthUI();
+        };
+        window.closeAuth = () => document.getElementById('auth-modal').classList.replace('flex', 'hidden');
+        window.toggleAuthMode = () => {
+            currentAuthMode = currentAuthMode === 'login' ? 'register' : 'login';
+            updateAuthUI();
+        };
+
+        function updateAuthUI() {
+            const isReg = currentAuthMode === 'register';
+            document.getElementById('auth-title').innerText = isReg ? 'Crea Account' : 'Bentornato';
+            document.getElementById('register-fields').classList.toggle('hidden', !isReg);
+            document.getElementById('auth-switch-text').innerText = isReg ? 'Hai già un account?' : 'Non hai un account?';
+            document.getElementById('auth-switch-btn').innerText = isReg ? 'Accedi' : 'Registrati';
+        }
+
+        // Handle Auth
+        window.handleAuth = async () => {
+            const email = document.getElementById('auth-email').value;
+            const pass = document.getElementById('auth-pass').value;
+            const name = document.getElementById('auth-name').value;
+
+            try {
+                if (currentAuthMode === 'register') {
+                    const res = await createUserWithEmailAndPassword(auth, email, pass);
+                    await updateProfile(res.user, { displayName: name });
+                } else {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                }
+                closeAuth();
+            } catch (err) { alert("Errore: " + err.message); }
+        };
+
+        window.handleLogout = () => signOut(auth);
+
+        // State Change
+        onAuthStateChanged(auth, (user) => {
+            const body = document.body;
+            if (user) {
+                body.classList.add('is-logged');
+                document.getElementById('user-info').classList.remove('hidden');
+                document.getElementById('user-display-name').innerText = user.displayName || user.email;
+                if (user.email === adminEmail) body.classList.add('is-admin');
+                else body.classList.remove('is-admin');
+            } else {
+                body.classList.remove('is-logged', 'is-admin');
+                document.getElementById('user-info').classList.add('hidden');
+            }
+        });
+
+        // Blog Logic
+        window.publishPost = async () => {
+            const t = document.getElementById('post-title').value;
+            const c = document.getElementById('post-content').value;
+            if(!t || !c) return;
+
+            await addDoc(collection(db, "posts"), {
+                title: t,
+                content: c,
+                author: auth.currentUser.displayName || auth.currentUser.email,
+                authorId: auth.currentUser.uid,
+                createdAt: serverTimestamp()
+            });
+            document.getElementById('post-title').value = "";
+            document.getElementById('post-content').value = "";
+        };
+
+        window.deletePost = async (id) => {
+            if(confirm("Sei sicuro di voler eliminare questo post?")) {
+                await deleteDoc(doc(db, "posts", id));
+            }
+        };
+
+        // Real-time Blog
+        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+        onSnapshot(q, (snap) => {
+            const feed = document.getElementById('blog-feed');
+            feed.innerHTML = "";
+            snap.forEach(d => {
+                const post = d.data();
+                const isOwner = auth.currentUser && (auth.currentUser.uid === post.authorId || auth.currentUser.email === adminEmail);
+                feed.innerHTML += `
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-[32px] group relative">
+                        ${isOwner ? `<button onclick="deletePost('${d.id}')" class="absolute top-6 right-6 text-red-400 opacity-0 group-hover:opacity-100 transition"><i data-lucide="trash-2" class="w-5 h-5"></i></button>` : ''}
+                        <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">${post.createdAt ? post.createdAt.toDate().toLocaleDateString() : 'Adesso'}</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4">${post.title}</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">${post.content}</p>
+                        <div class="flex items-center gap-2 pt-6 border-t border-white/5">
+                            <div class="w-6 h-6 bg-emerald-500/20 rounded-full flex items-center justify-center text-[10px] text-emerald-400 font-black">
+                                ${post.author.charAt(0).toUpperCase()}
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">@${post.author}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        });
+
+        // Init
+        lucide.createIcons();
+        const obs = new IntersectionObserver((es) => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); }));
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>
